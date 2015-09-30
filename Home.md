@@ -29,7 +29,7 @@ int main()
 	char *value2=value-1”;
 	char *key2=”key1”;
 	char *value2=value-1”;
-	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501, 127.0.0.1:34502,127.0.0.1:34503”);
+	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”);
 	if(cc == NULL || cc->err)
 	{
 		printf("connect error : %s\n", cc == NULL ? "NULL" : cc->errstr);
@@ -138,7 +138,7 @@ int main(int argc, char **argv)
 #include<hircluster.h>
 int main()
 {
-	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501, 127.0.0.1:34502,127.0.0.1:34503”);
+	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”);
 	redisReply *reply;
 	if(cc == NULL || cc->err)
 	{
