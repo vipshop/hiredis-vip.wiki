@@ -4,7 +4,7 @@
 ### FEATURES:
 
 * **`SUPPORT REDIS CLUSTER`**:
-    * Connect to redis cluster and run commands.
+    * Connect to redis cluster and run commands. Handled ask and moved redirection.
 
 * **`SUPPORT MULTI-KEY COMMAND`**:
     * Support `MSET`, `MGET` and `DEL`.
