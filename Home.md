@@ -9,7 +9,7 @@
 * **`SUPPORT MULTI-KEY COMMAND`**:
     * Support `MSET`, `MGET` and `DEL`.
 	
-* **`SUPPORT PIPELING`**:
+* **`SUPPORT PIPELINE`**:
     * Support redis pipeline and can contain multi-key command like above.
 	
 * **`SUPPORT Asynchronous API`**:
