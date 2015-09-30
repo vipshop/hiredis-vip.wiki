@@ -25,6 +25,10 @@ int main()
 {
 	char *key=”key-a”;
 	char *field=”field-1”;
+	char *key1=”key1”;
+	char *value2=value-1”;
+	char *key2=”key1”;
+	char *value2=value-1”;
 	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501, 127.0.0.1:34502,127.0.0.1:34503”);
 	if(cc == NULL || cc->err)
 	{
@@ -38,9 +42,20 @@ int main()
 		printf("reply is null[%s]\n", cc->errstr);
 		redisClusterFree(cc);
 		return -1;
-	} 
-
+	}
+	
 	printf(“reply->type:%d”, reply->type);
+	
+	redisReply *reply = redisClusterCommand(cc, "mset %s %s %s %s", key1, value1, key2, value2);
+	if(reply == NULL)
+	{
+		printf("reply is null[%s]\n", cc->errstr);
+		redisClusterFree(cc);
+		return -1;
+	}
+
+	printf(“reply->str:%s”, reply->str);
+	
 	freeReplyObject(reply);
 	redisClusterFree(cc);
 	return 0;
@@ -117,7 +132,7 @@ int main(int argc, char **argv)
 }
 ```
 
-example-3 --pipeline
+###example-3 --pipeline
 ```c
 #include<stdio.h>
 #include<hircluster.h>
