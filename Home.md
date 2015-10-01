@@ -46,7 +46,9 @@ int main()
 	
 	printf(“reply->type:%d”, reply->type);
 	
-	redisReply *reply = redisClusterCommand(cc, "mset %s %s %s %s", key1, value1, key2, value2);
+	freeReplyObject(reply);
+
+	reply = redisClusterCommand(cc, "mset %s %s %s %s", key1, value1, key2, value2);
 	if(reply == NULL)
 	{
 		printf("reply is null[%s]\n", cc->errstr);
