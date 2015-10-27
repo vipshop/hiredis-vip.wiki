@@ -162,6 +162,11 @@ int main()
 	redisClusterGetReply(cc, &reply);  //for "mget key2 key3"
 	freeReplyObject(reply);
 	
+	redisCLusterReset(cc);
+		
+	...
+	...
+	
 	redisClusterFree(cc);
 	return 0;
 }
