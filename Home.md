@@ -105,6 +105,13 @@ int main()
 #include<adapters/libevent.h>
  
 int all_count=0;
+
+typedef struct calldata
+{
+        redisClusterAsyncContext *acc;
+        int count;
+}calldata;
+
 void getCallback(redisAsyncContext *ac, void *r, void *privdata)
 {
 	redisReply *reply = r;
