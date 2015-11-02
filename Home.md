@@ -112,12 +112,10 @@ typedef struct calldata
 	int count;
 }calldata;
 
-void getCallback(redisAsyncContext *ac, void *r, void *privdata)
+void getCallback(redisClusterAsyncContext *acc, void *r, void *privdata)
 {
 	redisReply *reply = r;
-	calldata *data = (calldata *)privdata;
-	redisClusterAsyncContext *acc = data->acc;
-	int count = data->count;
+	int count =  *(int*)privdata;
 	all_count ++;
 	if(all_count >= count)
 	{
@@ -157,12 +155,11 @@ int main(int argc, char **argv)
 	redisClusterLibeventAttach(acc,base);
 	redisClusterAsyncSetConnectCallback(acc,connectCallback);
 	redisClusterAsyncSetDisconnectCallback(acc,disconnectCallback);
-	calldata data;
-	data.acc = acc;
-	data.count = 10000;
+	
+	int count = 10000;
 	for(i = 0; i < 10000; i ++)
 	{
-		status = redisClusterAsyncCommand(acc, getCallback, &data, "set %d %d", i, i);
+		status = redisClusterAsyncCommand(acc, getCallback, &count, "set %d %d", i, i);
 		if(status != REDIS_OK)
 		{
 			printf("error: %d %s\n", acc->err, acc->errstr);
