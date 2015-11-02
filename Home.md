@@ -42,7 +42,7 @@ int redisClusterAsyncSetConnectCallback(redisClusterAsyncContext *acc, redisConn
 #### Set the disconnection callback for asynch
 int redisClusterAsyncSetDisconnectCallback(redisClusterAsyncContext *acc, redisDisconnectCallback *fn);
 #### Execute the commands for asynch
-int redisClusterAsyncCommand(redisClusterAsyncContext *acc, redisCallbackFn *fn, void *privdata, const char *format, ...);
+int redisClusterAsyncCommand(redisClusterAsyncContext *acc, redisClusterCallbackFn *fn, void *privdata, const char *format, ...);
 #### Disconnect to redis cluster and release the resource
 void redisClusterAsyncDisconnect(redisClusterAsyncContext *acc);
 #### Release the resource
