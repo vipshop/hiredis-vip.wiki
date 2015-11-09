@@ -18,11 +18,11 @@
 ## CLUSTER API
 
 #### connect to redis cluster
-redisClusterContext *redisClusterConnect(const char *addrs);
+redisClusterContext *redisClusterConnect(const char *addrs, int flags);
 #### Connect to redis cluster and set a timeout
-redisClusterContext *redisClusterConnectWithTimeout(const char *addrs, const struct timeval tv);
+redisClusterContext *redisClusterConnectWithTimeout(const char *addrs, const struct timeval tv, int flags);
 #### Connect to redis cluster with nonblock mode
-redisClusterContext *redisClusterConnectNonBlock(const char *addrs);
+redisClusterContext *redisClusterConnectNonBlock(const char *addrs, int flags);
 #### Release the redisClusterContext
 void redisClusterFree(redisClusterContext *cc);
 #### Set the MaxRedirect
@@ -36,7 +36,7 @@ int redisClusterGetReply(redisClusterContext *cc, void **reply);
 #### If you do not care about the reply for pipeline, then do not use redisClusterGetReply() , just calls redisCLusterReset one time. If the reply in the redisClusterGetReply() returns error, in the end calls redisCLusterReset one time.
 void redisCLusterReset(redisClusterContext *cc);
 #### Connect to redis cluster for asynch
-redisClusterAsyncContext *redisClusterAsyncConnect(const char *addrs);
+redisClusterAsyncContext *redisClusterAsyncConnect(const char *addrs, int flags);
 #### Set the connection callback for asynch
 int redisClusterAsyncSetConnectCallback(redisClusterAsyncContext *acc, redisConnectCallback *fn);
 #### Set the disconnection callback for asynch
@@ -62,7 +62,8 @@ int main()
 	char *value2=value-1”;
 	char *key2=”key1”;
 	char *value2=value-1”;
-	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”);
+	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”,
+		HIRCLUSTER_FLAG_NULL);
 	if(cc == NULL || cc->err)
 	{
 		printf("connect error : %s\n", cc == NULL ? "NULL" : cc->errstr);
@@ -146,7 +147,8 @@ int main(int argc, char **argv)
 {
 	int status;
 	struct event_base *base = event_base_new();
-	redisClusterAsyncContext *acc = redisClusterAsyncConnect("127.0.0.1:34501,127.0.0.1:34501");
+	redisClusterAsyncContext *acc = redisClusterAsyncConnect("127.0.0.1:34501,127.0.0.1:34501", 
+		HIRCLUSTER_FLAG_NULL);
 	if (acc->err)
 	{
 		printf("Error: %s\n", acc->errstr);
@@ -177,7 +179,8 @@ int main(int argc, char **argv)
 #include<hircluster.h>
 int main()
 {
-	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”);
+	redisClusterContext *cc = redisClusterConnect(“127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503”,
+		HIRCLUSTER_FLAG_NULL);
 	redisReply *reply;
 	if(cc == NULL || cc->err)
 	{
