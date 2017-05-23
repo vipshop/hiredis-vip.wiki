@@ -9,7 +9,11 @@ int main()
     char *value1="value-1";
     char *key2="key1";
     char *value2="value-1";
-    redisClusterContext *cc = redisClusterConnect("127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503", HIRCLUSTER_FLAG_NULL);
+    redisClusterContext *cc;
+
+    cc = redisClusterContextInit();
+    redisClusterSetOptionAddNodes(cc, "127.0.0.1:34501,127.0.0.1:34502,127.0.0.1:34503");
+    redisClusterConnect2(cc);
     if(cc == NULL || cc->err)
     {
         printf("connect error : %s\n", cc == NULL ? "NULL" : cc->errstr);
