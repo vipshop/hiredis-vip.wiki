@@ -43,7 +43,7 @@ void disconnectCallback(const redisAsyncContext *c, int status)
 
 int main(int argc, char **argv)
 {
-	int status;
+	int status, i;
 	struct event_base *base = event_base_new();
 	redisClusterAsyncContext *acc = redisClusterAsyncConnect("127.0.0.1:34501,127.0.0.1:34501", 
 		HIRCLUSTER_FLAG_NULL);
